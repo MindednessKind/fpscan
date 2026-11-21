@@ -1,0 +1,21 @@
+[
+  {
+    "name": "MyProduct",
+    "category": "oa",
+    "headers": { "X-Powered-By": "(?i)myproduct" },
+    "body": ["/myproduct/static/"],
+    "cookies": ["MYPRODUCT_SID"],
+    "title": ["(?i)myproduct"],
+    "paths": ["/myproduct/login.jsp", "/myproduct/"],
+    "status": [200, 302, 401],
+    "keyword": ["MyProduct"],
+    "version": "MyProduct[/ ]?v?([0-9.]+)"
+  },
+  {
+    "name": "InternalAdmin",
+    "category": "panel",
+    "paths": ["/admin/", "/internal/console"],
+    "status": [200],
+    "keyword": ["Internal Admin Console"]
+  }
+]
