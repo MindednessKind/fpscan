@@ -25,14 +25,19 @@
 
 ## 编译
 
-需要 Go 1.21+。
+需要 Go 1.21+。源码位于 `src/`，根目录 `Makefile` 是构建入口：
 
 ```bash
-# 当前平台
-go build -trimpath -ldflags "-s -w" -o fpscan .
+make                 # 当前平台 -> dist/fpscan(.exe)
+make windows-amd64   # 单目标
+make cross           # 六平台 -> dist/
+make test            # go test ./...
+```
 
-# 六平台交叉编译（产物在 dist/）
-./build.sh
+Windows 上用 `mingw32-make` 替代 `make`。Go 不在 PATH 时显式传入：
+
+```bash
+mingw32-make GO=D:/Tools/go/bin/go.exe cross
 ```
 
 `dist/` 内容：
